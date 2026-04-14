@@ -1,4 +1,5 @@
 def is_admin(user):
+    # checks role name on user; admins can see everyone's tasks
     return user and getattr(user, "role", "") == "admin"
 
 
@@ -11,6 +12,7 @@ def task_owner_id(task):
 
 
 def can_view_task(user, task):
+    # regular users only see their own; admins see all
     if not user or not task:
         return False
     if is_admin(user):
@@ -31,6 +33,7 @@ def can_view_analytics(user):
 
 
 def task_scope_query(user, task_model):
+    #same idea as can_view but for SQL query — filter list page
     if is_admin(user):
         return task_model.query
     return task_model.query.filter_by(user_id=user_id(user))
